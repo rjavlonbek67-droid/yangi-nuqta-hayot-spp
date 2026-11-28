@@ -22,6 +22,7 @@ export function createHud(root, presets) {
       <div class="title">
         <span class="title-full">YANGI NUQTA HAYOT SPP</span>
         <span class="title-short">NUQTA</span>
+        <span class="regions" id="regions"></span>
       </div>
       <div class="cam-bar" role="toolbar" aria-label="Kameralar"></div>
     </div>
@@ -32,7 +33,9 @@ export function createHud(root, presets) {
       <button type="button" class="round touch-only" id="run">Yugurish</button>
       <button type="button" class="round touch-only" id="jump">Sakrash</button>
       <button type="button" class="round" id="cycle">Kamera</button>
+      <button type="button" class="round" id="quality">Sifat</button>
     </div>
+    <p class="loading" id="loading">Muhit yuklanmoqda...</p>
   `;
 
   const bar = root.querySelector('.cam-bar');
@@ -60,6 +63,9 @@ export function createHud(root, presets) {
     jump: root.querySelector('#jump'),
     run: root.querySelector('#run'),
     cycle: root.querySelector('#cycle'),
+    quality: root.querySelector('#quality'),
+    loading: root.querySelector('#loading'),
+    regions: root.querySelector('#regions'),
     buttons,
     setActive(index) {
       buttons.forEach((button, buttonIndex) => {

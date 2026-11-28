@@ -18,7 +18,8 @@ function landOnTop(x, y, z, ny, radius, boxes) {
   return { y: landed, didLand };
 }
 
-export function tryMove(x, y, z, dx, dy, dz, radius, height, boxes) {
+export function tryMove(x, y, z, dx, dy, dz, radius, height, boxes, groundY) {
+  const floorAt = groundY || (() => 0);
   let nx = x + dx;
   let ny = y + dy;
   let nz = z + dz;
@@ -27,12 +28,13 @@ export function tryMove(x, y, z, dx, dy, dz, radius, height, boxes) {
   const landing = landOnTop(nx, y, nz, ny, radius, boxes);
   ny = landing.y;
   let grounded = landing.didLand;
-  if (ny < 0) {
-    ny = 0;
+  const floor = floorAt(nx, nz);
+  if (ny < floor) {
+    ny = floor;
     grounded = true;
   }
   if (boxes.some((box) => overlaps(nx, ny, nz, radius, height, box))) ny = y;
-  return { x: nx, y: ny, z: nz, grounded: grounded || ny <= 0.001 };
+  return { x: nx, y: ny, z: nz, grounded: grounded || ny <= floor + 0.02 };
 }
 
 function slab(origin, dir, min, max, tmin, tmax) {

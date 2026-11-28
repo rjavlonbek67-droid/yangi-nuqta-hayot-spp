@@ -94,7 +94,7 @@ export const CAMERA_PRESETS = [
     label: 'Darvoza',
     hotkey: '7',
     mode: 'fixed',
-    position: [18, 7.5, 22],
+    position: [8, 28, 92],
     lookAtPlayer: true,
     fov: 38,
     damping: 4,

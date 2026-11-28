@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { tryMove } from './collision.js';
+import { SPAWN } from './world/layout.js';
 
 const WALK_SPEED = 4.4;
 const RUN_SPEED = 8;
@@ -41,7 +42,7 @@ export function createPlayer() {
   addPart(avatar, new THREE.SphereGeometry(0.16, 16, 12), skin, 0, 1.62, 0);
   addPart(avatar, new THREE.SphereGeometry(0.17, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), hair, 0, 1.68, -0.01);
 
-  group.position.set(0, 0, 16);
+  group.position.set(SPAWN.x, SPAWN.y, SPAWN.z);
   group.rotation.y = Math.PI;
 
   const velocity = new THREE.Vector3();
@@ -56,7 +57,7 @@ export function createPlayer() {
     grounded: true,
     heading: Math.PI,
     bob: 0,
-    update(dt, wishX, wishZ, jump, running, boxes) {
+    update(dt, wishX, wishZ, jump, running, boxes, groundY) {
       const targetSpeed = running ? RUN_SPEED : WALK_SPEED;
       const wishLength = Math.hypot(wishX, wishZ);
       const accel = player.grounded ? (wishLength > 0.05 ? ACCEL : GROUND_DECEL) : AIR_ACCEL;
@@ -84,6 +85,7 @@ export function createPlayer() {
         player.radius,
         player.height,
         boxes,
+        groundY,
       );
       if (Math.abs(moved.x - fromX) < Math.abs(velocity.x * dt) * 0.45) velocity.x = 0;
       if (Math.abs(moved.z - fromZ) < Math.abs(velocity.z * dt) * 0.45) velocity.z = 0;
