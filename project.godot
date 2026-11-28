@@ -1,0 +1,50 @@
+; Engine configuration file.
+; YANGI NUQTA HAYOT SPP — Phase 1 foundation.
+
+config_version=5
+
+[application]
+
+config/name="YANGI NUQTA HAYOT SPP"
+config/description="YANGI NUQTA HAYOT SPP — ochiq dunyo hayot simulyatsiyasi"
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://icon.svg"
+config/quit_on_go_back=false
+config/use_custom_user_dir=true
+config/custom_user_dir_name="YangiNuqtaHayotSPP"
+
+[autoload]
+
+InputBindings="*res://scripts/autoload/input_bindings.gd"
+Settings="*res://scripts/autoload/settings.gd"
+SaveManager="*res://scripts/autoload/save_manager.gd"
+GameSession="*res://scripts/autoload/game_session.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[layer_names]
+
+3d_physics/layer_1="world"
+3d_physics/layer_2="player"
+
+[physics]
+
+common/physics_interpolation=false
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/msaa_3d.mobile=0
+environment/defaults/default_clear_color=Color(0.45, 0.65, 0.85, 1)

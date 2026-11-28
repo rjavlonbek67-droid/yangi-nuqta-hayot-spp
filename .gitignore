@@ -1,0 +1,10 @@
+.godot/
+*.translation
+export_builds/
+*.apk
+*.aab
+tools/godot/*.exe
+tools/godot/*.zip
+node_modules/
+dist/
+dev-dist/
